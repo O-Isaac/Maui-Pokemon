@@ -2,21 +2,79 @@
 <ContentPage 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:list_pokemons.Converters"
     x:Class="list_pokemons.MainPage"
-    >
+    BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray950}}">
 
-    <CollectionView ItemsSource="{Binding Pokemons}">
-        <CollectionView.ItemTemplate>
-            <DataTemplate>
-                <Border Margin="10" Padding="10">
-                    <Label 
-                        Text="{Binding Name}"
-                        FontSize="18"
-                        TextColor="Black" />
-                </Border>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-    </CollectionView>
+    <ContentPage.Resources>
+        <local:CapitalizeConverter x:Key="CapitalizeConverter"/>
+    </ContentPage.Resources>
 
-    
+    <Grid RowDefinitions="Auto,*" Padding="0">
+        <!-- Header -->
+        <Border Grid.Row="0" 
+                BackgroundColor="{StaticResource Primary}"
+                Padding="20,40,20,20"
+                StrokeThickness="0">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Pokédex" 
+                       FontSize="32" 
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+                <Label Text="Explora tu colección de Pokémon" 
+                       FontSize="14" 
+                       TextColor="{StaticResource Gray100}"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Lista de Pokémon -->
+        <CollectionView Grid.Row="1" 
+                        ItemsSource="{Binding Pokemons}"
+                        Margin="15,20,15,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="Auto,*" Margin="10" Padding="20,10"  ColumnSpacing="-45">
+                            <!-- Contenedor de imagen con fondo -->
+                            <Border Grid.Column="0"
+                                    BackgroundColor="{StaticResource White}"
+                                    WidthRequest="90"
+                                    HeightRequest="90"
+                                    StrokeThickness="0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="100"/>
+                                </Border.StrokeShape>
+                                
+                                <Image Source="{Binding ImageUrl}"
+                                       Aspect="AspectFit"
+                                       Margin="8"/>
+                            </Border>
+                            
+                            <!-- Información del Pokémon -->
+                            <Border Grid.Column="1"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    Padding="55,10"
+                                    ZIndex="-1"
+                                    StrokeThickness="0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="0,100,0,100" />
+                                    </Border.StrokeShape>
+                                <VerticalStackLayout 
+                                                VerticalOptions="Center"
+                                                Spacing="5">
+                                    <Label Text="{Binding Name, Converter={StaticResource CapitalizeConverter}}"
+                                        FontSize="20"
+                                        FontAttributes="Bold"
+                                        TextColor="White"/>
+                                    <Label Text="Pokémon"
+                                        FontSize="14"
+                                        TextColor="#FFD1D1D1"/>
+                                </VerticalStackLayout>
+                            </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
 </ContentPage>

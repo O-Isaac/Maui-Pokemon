@@ -6,7 +6,6 @@ namespace list_pokemons.Services
 {
     public class PokemonService : IPokemonService
     {
-
         private readonly HttpClient _httpClient;
 
         public PokemonService()
@@ -17,7 +16,6 @@ namespace list_pokemons.Services
             };
         }
 
-
         public async Task<List<Pokemon>> GetPokemonsAsync()
         {
             var response = await _httpClient.GetAsync("pokemon?limit=20");
@@ -26,7 +24,22 @@ namespace list_pokemons.Services
             var content = await response.Content.ReadAsStringAsync();
             var pokemonResponse = JsonSerializer.Deserialize<PokemonResponse>(content);
 
-            return pokemonResponse?.Results ?? [];
+            var pokemons = pokemonResponse?.Results ?? [];
+
+            // Obtener detalles de cada Pokémon para conseguir la imagen
+            foreach (var pokemon in pokemons)
+            {
+                var id = GetPokemonIdFromUrl(pokemon.Url);
+                pokemon.ImageUrl = $"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{id}.png";
+            }
+
+            return pokemons;
+        }
+
+        private string GetPokemonIdFromUrl(string url)
+        {
+            var parts = url.TrimEnd('/').Split('/');
+            return parts[^1];
         }
     }
 }

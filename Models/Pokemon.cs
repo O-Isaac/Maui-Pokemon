@@ -9,5 +9,7 @@ namespace list_pokemons.Models
 
         [JsonPropertyName("url")]
         public required string Url { get; set; } = "Sin url";
+
+        public string ImageUrl { get; set; } = string.Empty;
     }
 }
