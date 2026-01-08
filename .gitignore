@@ -1,0 +1,92 @@
+# =========================
+# .NET / Visual Studio
+# =========================
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# =========================
+# Rider / VS Code
+# =========================
+.idea/
+.vscode/
+*.code-workspace
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# =========================
+# NuGet
+# =========================
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+.nuget/NuGet.Config
+.nuget/NuGet.targets
+.nuget/NuGet.props
+
+# =========================
+# Build results
+# =========================
+Debug/
+Release/
+x64/
+x86/
+ARM/
+ARM64/
+
+# =========================
+# MAUI / Mobile
+# =========================
+**/platforms/android/bin/
+**/platforms/android/obj/
+**/platforms/ios/bin/
+**/platforms/ios/obj/
+**/platforms/maccatalyst/bin/
+**/platforms/maccatalyst/obj/
+**/platforms/windows/bin/
+**/platforms/windows/obj/
+
+# =========================
+# Android
+# =========================
+*.apk
+*.aab
+*.keystore
+local.properties
+
+# =========================
+# iOS / Mac
+# =========================
+*.ipa
+*.dSYM
+*.xcuserstate
+*.xcworkspace
+*.xcodeproj/project.xcworkspace/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Resharper / Rider
+# =========================
+_ReSharper*/
+*.DotSettings.user
+
+# =========================
+# Test results
+# =========================
+TestResults/

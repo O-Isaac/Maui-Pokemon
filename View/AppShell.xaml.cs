@@ -1,0 +1,9 @@
+﻿namespace list_pokemons;
+
+public partial class AppShell : Shell
+{
+	public AppShell()
+	{
+		InitializeComponent();
+	}
+}
